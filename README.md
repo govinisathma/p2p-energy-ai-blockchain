@@ -23,7 +23,7 @@
 ![Ganache](https://img.shields.io/badge/Ganache-E4A663?style=for-the-badge&logo=truffle&logoColor=white)
 ![Ethereum](https://img.shields.io/badge/Ethereum-3C3C3D?style=for-the-badge&logo=ethereum&logoColor=white)
 ## Project Overview
-This project presents a proof-of-concept AI-blockchain integrated framework for secure peer-to-peer (P2P) renewable energy trading in smart microgrids. It employs a co-dependent, **residual-based anomaly detection** pipeline that combines Temporal Convolutional Networks (TCN), Isolation Forest (IF), and adaptive thresholding to identify abnormal energy data before it reaches the blockchain, helping mitigate the risk of compromised or manipulated data entering the trading process. Subsequently, eligible energy participants engage in P2P trading through a market-based matching mechanism, while **Ethereum smart contracts** facilitate the secure and transparent storage of anomaly records and energy trading transactions.
+This proof-of-concept framework secures P2P renewable energy trading in smart microgrids by combining AI and blockchain. **A residual-based pipeline (TCN, Isolation Forest and adaptive thresholding)** screens out abnormal energy data, reducing the risk of manipulated data reaching the blockchain. Eligible participants then trade through **a market-matching mechanism**, and **Ethereum smart contracts** securely record trades and anomalies.
 The framework is evaluated using **a simulated residential microgrid consisting of seven household nodes** representing a residential district in Colombo, Sri Lanka.
 ## Problem Statement and Motivation
 ### Research gap: 
@@ -39,7 +39,14 @@ To develop a secure AI-Blockchain integrated framework for **distributed edge-or
 ## System Architecture and Engineering Decisions 
 ### System Architecture and Design
 The proposed framework (Figure 1) has two tiers: an upstream edge intelligence tier that acts as the smart microgrid's security gatekeeper, and a downstream decentralized P2P settlement tier that matches sellers with buyers off-chain and securely records transactions on an immutable on-chain ledger.
-*Figure 1. Overall architecture of the proposed AI-blockchain integrated framework.*
+<p align="center">
+  <img src="images/System_Architecture.png" width="300" alt="System Architecture">
+</p>
+
+<p align="center">
+  <em>Figure 1. Overall architecture of the proposed AI-blockchain integrated framework.</em>
+</p>
+
 ## Engineering Decisions
 - **Coupled forecasting and anomaly detection:** The forecaster's absolute residual, |Eₜ| = |Yₜ − Ŷₜ|, is the main input to the anomaly detector, instead of running the two as separate tasks.
 - **TCN for forecasting:** Causal, dilated convolutions capture long-range dependencies, process in parallel and give more stable gradients than recurrent networks.
