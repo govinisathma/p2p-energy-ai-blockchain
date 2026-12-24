@@ -1,0 +1,33 @@
+
+# Python virtual environment
+.venv/
+venv/
+
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+addresses.env
+
+# Node.js dependencies
+node_modules/
+
+# Generated build artifacts
+artifacts/
+
+# Local development state
+.deps/
+.states/
+
+# IDE and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Exclude local datasets
+data/
