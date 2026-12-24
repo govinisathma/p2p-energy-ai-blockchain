@@ -24,7 +24,7 @@
 ![Ethereum](https://img.shields.io/badge/Ethereum-3C3C3D?style=for-the-badge&logo=ethereum&logoColor=white)
 ## Project Overview
 This proof-of-concept framework secures P2P renewable energy trading in smart microgrids by combining AI and blockchain. **A residual-based pipeline (TCN, Isolation Forest and adaptive thresholding)** screens out abnormal energy data, reducing the risk of manipulated data reaching the blockchain. Eligible participants then trade through **a market-matching mechanism**, and **Ethereum smart contracts** securely record trades and anomalies.
-The framework is evaluated using **a simulated residential microgrid consisting of seven household nodes** representing a residential district in Colombo, Sri Lanka.
+The framework is evaluated using **a simulated residential microgrid consisting of seven household nodes** modeled on residential conditions in Colombo, Sri Lanka.
 ## Problem Statement and Motivation
 ### Research gap: 
 - While Blockchain secures recorded transactions in **decentralized energy trading systems**, it cannot verify the integrity of off-chain data before it enters the ledger— a vulnerability known as **the blockchain inbound oracle problem**. Consequently, p2p energy markets remain exposed to false data injections, sensor faults, and abnormal energy patterns. Furthermore, treating energy forecasting, anomaly detection, as independent tasks can overlook their interdependencies and limit overall system optimization.
@@ -32,10 +32,10 @@ The framework is evaluated using **a simulated residential microgrid consisting 
 #### Main Objective
 To develop a secure AI-Blockchain integrated framework for **distributed edge-oriented p2p energy trading in smart microgrids** that captures task interdependencies and ensures system fairness, reliability, and security while mitigating the Blockchain inbound oracle problem. 
 #### Specific Objectives
-1. **Net energy Forecasting and Role assignment:** Configure and train a global Temporal convolutional network (TCN) base model to predict the net energy for the next hour and predetermine each node’s role as a buyer or a seller.
+1. **Net energy Forecasting and Role assignment:** Predict next-hour net energy with a global TCN and assign buyer or seller roles.
 2. **Data integrity and Anomaly Detection:** Deploy a global isolation forest base model to identify anomalies.
-3. **Cross-Architectural Benchmarking:** Compute an adaptive threshold for each node to engineer an empirical benchmarking mechanism between distributed edge and centralized architectures.
-4. **p2p Settlement:** Integrate multi-task AI-driven insights into a smart contract-driven blockchain ledger to settle the simulated p2p renewable energy trading market.
+3. **Cross-Architectural Benchmarking:** Establish node-specific adaptive thresholds to benchmark distributed edge and centralized architectures.
+4. **p2p Settlement:** Integrate AI-driven insights with Ethereum smart contracts to facilitate automated P2P energy trading and secure transaction recording.
 ## System Architecture and Engineering Decisions 
 ### System Architecture and Design
 The proposed framework (Figure 1) has two tiers: an upstream edge intelligence tier that acts as the smart microgrid's security gatekeeper, and a downstream decentralized P2P settlement tier that matches sellers with buyers off-chain and securely records transactions on an immutable on-chain ledger.
@@ -59,7 +59,6 @@ The proposed framework (Figure 1) has two tiers: an upstream edge intelligence t
 - **Local blockchain:** Ganache serves as the ledger for this proof of concept, connected to Python through web3.py.
 
 ## Methodology
-
 ### 1. Data
 
 A mostly synthetic hourly dataset covering 2025 for seven households, modeled with meteorological and energy equations, AR(1) noise and some Colombo weather data. Solar PV (400 W panels) is the only generation source, and each household has its own weekday and weekend consumption profile.
